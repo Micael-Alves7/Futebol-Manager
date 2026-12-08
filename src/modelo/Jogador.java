@@ -1,21 +1,33 @@
 package modelo;
-
 import estruturas.NoDuplo;
 import java.util.ArrayList;
-import java.util.List;
+
 public class Jogador {
 
     private String nome;
     private long saldo;
     private NoDuplo<Casa> posicao;
-    private final List<Clube> clubes = new ArrayList<>();
-    private int temporadas;
+    private ArrayList<Clube> clubes;
+    private int temporadasCompletas;
     private int voltasPendentes;
-    private StatusJogador status = StatusJogador.ATIVO;
+    private StatusJogador status;
     private long totalTaxasRecebidas;
     private int ordemEliminacao;
 
+    public Jogador() {
+
+        clubes = new ArrayList<>();
+        status = StatusJogador.ATIVO;
+        saldo = new Configuracao().getSaldoInicial();
+        temporadasCompletas = 0;
+        voltasPendentes = 0;
+        totalTaxasRecebidas = 0;
+        ordemEliminacao = 0;
+    }
+
     public Jogador(String nome) {
+
+        this();
         this.nome = nome;
     }
 
@@ -43,7 +55,7 @@ public class Jogador {
         this.posicao = posicao;
     }
 
-    public List<Clube> getClubes() {
+    public ArrayList<Clube> getClubes() {
         return clubes;
     }
 
@@ -51,16 +63,12 @@ public class Jogador {
         clubes.add(clube);
     }
 
-    public void removerClube(Clube clube) {
-        clubes.remove(clube);
+    public int getTemporadasCompletas() {
+        return temporadasCompletas;
     }
 
-    public int getTemporadas() {
-        return temporadas;
-    }
-
-    public void setTemporadas(int temporadas) {
-        this.temporadas = temporadas;
+    public void setTemporadasCompletas(int temporadasCompletas) {
+        this.temporadasCompletas = temporadasCompletas;
     }
 
     public int getVoltasPendentes() {
@@ -95,7 +103,8 @@ public class Jogador {
         this.ordemEliminacao = ordemEliminacao;
     }
 
-    public long calcularPatrimonioTotal() {
+    public long calcularPatrimonio() {
+
         long patrimonio = saldo;
 
         for (Clube clube : clubes) {
