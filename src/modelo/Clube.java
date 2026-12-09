@@ -10,12 +10,14 @@ public class Clube {
     private long taxaBase;
     private Jogador proprietario;
     private int multiplicador = MULT_INICIAL;
+    private long maiorTaxaCobrada;
 
     public Clube(String nome, long valorOriginal, long taxaBase) {
         this.nome = nome;
         this.valorOriginal = valorOriginal;
         this.taxaBase = taxaBase;
         this.proprietario = null;
+        this.maiorTaxaCobrada = 0;
     }
 
     public String getNome() {
@@ -66,5 +68,15 @@ public class Clube {
 
     public long calcularTaxaMando() {
         return Math.round(taxaBase * multiplicador / 10.0);
+    }
+
+    public void registrarTaxaCobrada(long taxa) {
+        if (taxa > maiorTaxaCobrada) {
+            maiorTaxaCobrada = taxa;
+        }
+    }
+
+    public long getMaiorTaxaCobrada() {
+        return maiorTaxaCobrada;
     }
 }

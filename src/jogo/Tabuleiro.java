@@ -23,13 +23,12 @@ public class Tabuleiro {
 
     private void montarTabuleiro(CadastroClubes cadastro) {
 
-        if (cadastro == null || cadastro.getQuantidade() < 10) {
-            throw new IllegalArgumentException(
-                    "É necessário cadastrar pelo menos 10 clubes."
-            );
-        }
-
         casas = new ListaDuplaCircular<>();
+
+        if (cadastro == null || cadastro.getQuantidade() < 10) {
+            System.out.println("É necessário cadastrar pelo menos 10 clubes.");
+            return;
+        }
 
         ArrayList<Clube> clubes = cadastro.getClubes();
 

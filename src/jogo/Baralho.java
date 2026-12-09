@@ -23,6 +23,7 @@ public class Baralho {
     }
 
     public Baralho(Configuracao configuracao) {
+
         cartas = new Pilha<>();
         descarte = new Pilha<>();
 
@@ -77,8 +78,8 @@ public class Baralho {
 
         embaralhar(lista);
 
-        for (Carta carta : lista) {
-            cartas.empilhar(carta);
+        for (int i = lista.size() - 1; i >= 0; i--) {
+            cartas.empilhar(lista.get(i));
         }
     }
 
@@ -124,8 +125,8 @@ public class Baralho {
 
         embaralhar(lista);
 
-        for (Carta carta : lista) {
-            cartas.empilhar(carta);
+        for (int i = lista.size() - 1; i >= 0; i--) {
+            cartas.empilhar(lista.get(i));
         }
 
         System.out.println("Baralho reabastecido e embaralhado!");

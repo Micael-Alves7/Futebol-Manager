@@ -64,7 +64,8 @@ public class SistemaFinanceiro {
 
         devedor.setOrdemEliminacao(contadorEliminacoes);
 
-        System.out.println(devedor.getNome() + " foi eliminado por falência!");
+        System.out.println(devedor.getNome()
+                + " foi eliminado por falência!");
 
         return false;
     }
@@ -79,7 +80,8 @@ public class SistemaFinanceiro {
 
             for (Clube clube : clubes) {
 
-                if (clube.getValorOriginal() < menorClube.getValorOriginal()) {
+                if (clube.getValorOriginal()
+                        < menorClube.getValorOriginal()) {
                     menorClube = clube;
                 }
             }
@@ -93,11 +95,11 @@ public class SistemaFinanceiro {
             menorClube.setProprietario(null);
             menorClube.resetarMultiplicador();
 
-            System.out.println("Clube vendido ao banco: " + menorClube.getNome());
+            System.out.println("Clube vendido ao banco: "
+                    + menorClube.getNome());
 
-            System.out.println(
-                    "Valor recebido: R$ " + valorVenda / 100.0
-            );
+            System.out.println("Valor recebido: R$ "
+                    + valorVenda / 100.0);
         }
     }
 
@@ -116,14 +118,16 @@ public class SistemaFinanceiro {
                 clube.setProprietario(credor);
                 credor.adicionarClube(clube);
 
-                System.out.println(
-                        "Clube transferido ao credor: " + clube.getNome()
-                );
+                System.out.println("Clube transferido ao credor: "
+                        + clube.getNome());
 
             } else {
 
                 clube.setProprietario(null);
                 clube.resetarMultiplicador();
+
+                System.out.println("Clube retornou ao banco: "
+                        + clube.getNome());
             }
         }
     }

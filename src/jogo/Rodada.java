@@ -6,6 +6,7 @@ import modelo.StatusJogador;
 import modelo.EntradaHistorico;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Rodada {
 
@@ -14,19 +15,22 @@ public class Rodada {
     private Historico historico;
 
     public Rodada(Historico historico) {
-        this(historico, new ArrayList<>());
+        this(historico, new ArrayList<>(), new Scanner(System.in));
     }
 
     public Rodada(Historico historico, ArrayList<Jogador> jogadores) {
+        this(historico, jogadores, new Scanner(System.in));
+    }
+
+    public Rodada(Historico historico, ArrayList<Jogador> jogadores,
+                  Scanner scanner) {
 
         dados = new Dados();
-        historico = historico;
-
         this.historico = historico;
 
         Baralho baralho = new Baralho();
 
-        movimentacao = new Movimentacao(baralho, jogadores);
+        movimentacao = new Movimentacao(baralho, jogadores, scanner);
     }
 
     public void executarJogada(Jogador jogador, int numeroRodada) {

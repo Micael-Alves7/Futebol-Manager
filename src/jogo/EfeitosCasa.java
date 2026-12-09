@@ -9,6 +9,7 @@ import modelo.Carta;
 import estruturas.NoDuplo;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class EfeitosCasa {
 
@@ -16,14 +17,16 @@ public class EfeitosCasa {
     private Baralho baralho;
     private ArrayList<Jogador> jogadores;
     private Movimentacao movimentacao;
+    private Scanner scanner;
 
     public EfeitosCasa(Baralho baralho, ArrayList<Jogador> jogadores,
-                       Movimentacao movimentacao) {
+                       Movimentacao movimentacao, Scanner scanner) {
 
         financeiro = new SistemaFinanceiro();
         this.baralho = baralho;
         this.jogadores = jogadores;
         this.movimentacao = movimentacao;
+        this.scanner = scanner;
     }
 
     public void aplicarEfeito(Jogador jogador, Casa casa) {
@@ -146,11 +149,32 @@ public class EfeitosCasa {
 
             if (jogador.getSaldo() >= clube.getValorOriginal()) {
 
-                jogador.setSaldo(jogador.getSaldo() - clube.getValorOriginal());
-                jogador.adicionarClube(clube);
-                clube.setProprietario(jogador);
+                String resposta;
 
-                System.out.println(jogador.getNome() + " comprou " + clube.getNome());
+                do {
+                    System.out.print("Deseja comprar este clube? (S/N): ");
+                    resposta = scanner.nextLine().trim();
+
+                    if (!resposta.equalsIgnoreCase("S")
+                            && !resposta.equalsIgnoreCase("N")) {
+                        System.out.println("Digite S para sim ou N para não.");
+                    }
+
+                } while (!resposta.equalsIgnoreCase("S")
+                        && !resposta.equalsIgnoreCase("N"));
+
+                if (resposta.equalsIgnoreCase("S")) {
+
+                    jogador.setSaldo(jogador.getSaldo() - clube.getValorOriginal());
+                    jogador.adicionarClube(clube);
+                    clube.setProprietario(jogador);
+
+                    System.out.println(jogador.getNome()
+                            + " comprou " + clube.getNome());
+
+                } else {
+                    System.out.println("O jogador decidiu não comprar o clube.");
+                }
 
             } else {
                 System.out.println("Saldo insuficiente para comprar o clube.");
@@ -162,14 +186,21 @@ public class EfeitosCasa {
 
             long taxa = clube.calcularTaxaMando();
 
-            System.out.println("Clube pertence a " + clube.getProprietario().getNome());
+            clube.registrarTaxaCobrada(taxa);
+
+            Jogador proprietario = clube.getProprietario();
+            long saldoAntes = proprietario.getSaldo();
+
+            System.out.println("Clube pertence a " + proprietario.getNome());
             System.out.println("Taxa de mando: R$ " + taxa / 100.0);
 
-            boolean pagamento = financeiro.cobrar(jogador, clube.getProprietario(), taxa);
+            financeiro.cobrar(jogador, proprietario, taxa);
 
-            if (pagamento) {
-                clube.getProprietario().setTotalTaxasRecebidas(
-                        clube.getProprietario().getTotalTaxasRecebidas() + taxa
+            long valorRecebido = proprietario.getSaldo() - saldoAntes;
+
+            if (valorRecebido > 0) {
+                proprietario.setTotalTaxasRecebidas(
+                        proprietario.getTotalTaxasRecebidas() + valorRecebido
                 );
             }
         }
